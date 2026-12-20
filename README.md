@@ -11,6 +11,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0037-sudoku-solver](https://github.com/paaditya247/DSA/tree/master/0037-sudoku-solver) |
+| [0133-clone-graph](https://github.com/paaditya247/DSA/tree/master/0133-clone-graph) |
 ## Backtracking
 |  |
 | ------- |
@@ -52,6 +53,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0124-binary-tree-maximum-path-sum](https://github.com/paaditya247/DSA/tree/master/0124-binary-tree-maximum-path-sum) |
 | [0129-sum-root-to-leaf-numbers](https://github.com/paaditya247/DSA/tree/master/0129-sum-root-to-leaf-numbers) |
 | [0130-surrounded-regions](https://github.com/paaditya247/DSA/tree/master/0130-surrounded-regions) |
+| [0133-clone-graph](https://github.com/paaditya247/DSA/tree/master/0133-clone-graph) |
 ## Binary Tree
 |  |
 | ------- |
@@ -70,6 +72,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0112-path-sum](https://github.com/paaditya247/DSA/tree/master/0112-path-sum) |
 | [0116-populating-next-right-pointers-in-each-node](https://github.com/paaditya247/DSA/tree/master/0116-populating-next-right-pointers-in-each-node) |
 | [0130-surrounded-regions](https://github.com/paaditya247/DSA/tree/master/0130-surrounded-regions) |
+| [0133-clone-graph](https://github.com/paaditya247/DSA/tree/master/0133-clone-graph) |
 ## Linked List
 |  |
 | ------- |
@@ -96,4 +99,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0130-surrounded-regions](https://github.com/paaditya247/DSA/tree/master/0130-surrounded-regions) |
+## Graph Theory
+|  |
+| ------- |
+| [0133-clone-graph](https://github.com/paaditya247/DSA/tree/master/0133-clone-graph) |
 <!---LeetCode Topics End-->
