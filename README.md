@@ -116,4 +116,12 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/paaditya247/DSA/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
+## Math
+|  |
+| ------- |
+| [3536-maximum-product-of-two-digits](https://github.com/paaditya247/DSA/tree/master/3536-maximum-product-of-two-digits) |
+## Sorting
+|  |
+| ------- |
+| [3536-maximum-product-of-two-digits](https://github.com/paaditya247/DSA/tree/master/3536-maximum-product-of-two-digits) |
 <!---LeetCode Topics End-->
