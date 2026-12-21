@@ -99,6 +99,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0124-binary-tree-maximum-path-sum](https://github.com/paaditya247/DSA/tree/master/0124-binary-tree-maximum-path-sum) |
+| [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/paaditya247/DSA/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 ## DP on Trees
 |  |
 | ------- |
@@ -111,4 +112,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0133-clone-graph](https://github.com/paaditya247/DSA/tree/master/0133-clone-graph) |
+## String
+|  |
+| ------- |
+| [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/paaditya247/DSA/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 <!---LeetCode Topics End-->
