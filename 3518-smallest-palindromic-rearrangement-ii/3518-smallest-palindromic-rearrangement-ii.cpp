@@ -2,86 +2,99 @@
 class Solution {
 public:
 
-    long long countWays(vector<int>& freq, int n, long long k) {
+    long long cappedChoose(int n, int r, long long cap) {
+        r = min(r, n - r);
+
+        long long ans = 1;
+
+        for (int i = 1; i <= r; i++) {
+            ans = ans * (n - i + 1) / i;
+
+            if (ans >= cap)
+                return cap;
+        }
+
+        return ans;
+    }
+
+    long long countWays(vector<int>& freq, long long cap) {
+        int remaining = 0;
+
+        for (int x : freq)
+            remaining += x;
 
         long long ways = 1;
 
-        for(int i = 0; i < 26; i++) {
+        for (int x : freq) {
+            if (x == 0) continue;
 
-            for(int j = 1; j <= freq[i]; j++) {
+            long long combinations =
+                cappedChoose(remaining, x, cap);
 
-                ways = ways * (n - freq[i] + j) / j;
+            ways = min(cap, ways * combinations);
 
-                if(ways >= k)
-                    return k;
-            }
+            remaining -= x;
 
-            n -= freq[i];
+            if (ways >= cap)
+                return cap;
         }
 
         return ways;
     }
 
     string smallestPalindrome(string s, int k) {
-
         vector<int> freq(26, 0);
 
-        for(char c : s) {
+        for (char c : s)
             freq[c - 'a']++;
-        }
 
-        vector<int> half(26);
+        string half = "";
         string mid = "";
 
-        int n = 0;
+        // Build half frequencies
+        vector<int> cnt(26, 0);
 
-        for(int i = 0; i < 26; i++) {
+        for (int i = 0; i < 26; i++) {
+            cnt[i] = freq[i] / 2;
 
-            half[i] = freq[i] / 2;
-            n += half[i];
-
-            if(freq[i] % 2 == 1) {
+            if (freq[i] % 2 == 1)
                 mid = char('a' + i);
-            }
         }
 
-        string left = "";
-
-        long long ways = countWays(half, n, k);
-
-        if(ways < k)
+        // Check total possible arrangements
+        if (countWays(cnt, k) < k)
             return "";
 
-        for(int pos = 0; pos < n; pos++) {
+        int remaining = accumulate(
+            cnt.begin(), cnt.end(), 0
+        );
 
-            for(int c = 0; c < 26; c++) {
+        // Construct the k-th smallest half
+        while (remaining > 0) {
 
-                if(half[c] == 0)
+            for (int i = 0; i < 26; i++) {
+
+                if (cnt[i] == 0)
                     continue;
 
-                half[c]--;
+                cnt[i]--;
 
-                long long block = countWays(
-                    half, n - pos - 1, k
-                );
+                long long ways = countWays(cnt, k);
 
-                if(k > block) {
-
-                    k -= block;
-                    half[c]++;
-
-                }
-                else {
-
-                    left += char('a' + c);
+                if (ways >= k) {
+                    half += char('a' + i);
+                    remaining--;
                     break;
                 }
+
+                k -= ways;
+                cnt[i]++;
             }
         }
 
-        string right = left;
-        reverse(right.begin(), right.end());
+        string rev = half;
+        reverse(rev.begin(), rev.end());
 
-        return left + mid + right;
+        return half + mid + rev;
     }
 };
