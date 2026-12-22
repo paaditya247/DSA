@@ -2,34 +2,31 @@
 class Solution {
 public:
     string smallestPalindrome(string s) {
+        int freq[26] = {0};
 
-        vector<int> freq(26, 0);
-
-        // Count frequency
-        for(char c : s) {
+        // Count character frequencies
+        for (char c : s) {
             freq[c - 'a']++;
         }
 
-        string first = "";
-        string middle = "";
+        string half = "";
+        string mid = "";
 
-        // Build smallest first half
-        for(int i = 0; i < 26; i++) {
-
-            for(int j = 0; j < freq[i] / 2; j++) {
-                first += char('a' + i);
+        // Build first half in sorted order
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] % 2 == 1) {
+                mid = char('a' + i);
             }
 
-            // Find middle character
-            if(freq[i] % 2 == 1) {
-                middle = char('a' + i);
+            for (int j = 0; j < freq[i] / 2; j++) {
+                half += char('a' + i);
             }
         }
 
-        // Build palindrome
-        string second = first;
-        reverse(second.begin(), second.end());
+        // Construct palindrome
+        string rev = half;
+        reverse(rev.begin(), rev.end());
 
-        return first + middle + second;
+        return half + mid + rev;
     }
 };
