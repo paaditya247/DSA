@@ -1,7 +1,8 @@
 
+import java.util.*;
+
 class Solution {
     public int missingInteger(int[] nums) {
-
         int sum = nums[0];
 
         // Calculate longest sequential prefix sum
@@ -13,13 +14,14 @@ class Solution {
             }
         }
 
-        // Find smallest missing integer
-        java.util.HashSet<Integer> set = new java.util.HashSet<>();
+        // Store all elements in HashSet
+        HashSet<Integer> set = new HashSet<>();
 
         for (int num : nums) {
             set.add(num);
         }
 
+        // Find smallest missing integer >= sum
         while (set.contains(sum)) {
             sum++;
         }
