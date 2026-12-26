@@ -12,6 +12,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1140-stone-game-ii](https://github.com/paaditya247/DSA/tree/master/1140-stone-game-ii) |
 | [1406-stone-game-iii](https://github.com/paaditya247/DSA/tree/master/1406-stone-game-iii) |
 | [1464-maximum-product-of-two-elements-in-an-array](https://github.com/paaditya247/DSA/tree/master/1464-maximum-product-of-two-elements-in-an-array) |
+| [1563-stone-game-v](https://github.com/paaditya247/DSA/tree/master/1563-stone-game-v) |
 | [2029-stone-game-ix](https://github.com/paaditya247/DSA/tree/master/2029-stone-game-ix) |
 | [2104-sum-of-subarray-ranges](https://github.com/paaditya247/DSA/tree/master/2104-sum-of-subarray-ranges) |
 | [2213-longest-substring-of-one-repeating-character](https://github.com/paaditya247/DSA/tree/master/2213-longest-substring-of-one-repeating-character) |
@@ -129,6 +130,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1140-stone-game-ii](https://github.com/paaditya247/DSA/tree/master/1140-stone-game-ii) |
 | [1406-stone-game-iii](https://github.com/paaditya247/DSA/tree/master/1406-stone-game-iii) |
 | [1510-stone-game-iv](https://github.com/paaditya247/DSA/tree/master/1510-stone-game-iv) |
+| [1563-stone-game-v](https://github.com/paaditya247/DSA/tree/master/1563-stone-game-v) |
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/paaditya247/DSA/tree/master/2060-check-if-an-original-string-exists-given-two-encoded-strings) |
 | [2262-total-appeal-of-a-string](https://github.com/paaditya247/DSA/tree/master/2262-total-appeal-of-a-string) |
 | [3302-find-the-lexicographically-smallest-valid-sequence](https://github.com/paaditya247/DSA/tree/master/3302-find-the-lexicographically-smallest-valid-sequence) |
@@ -168,6 +170,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1140-stone-game-ii](https://github.com/paaditya247/DSA/tree/master/1140-stone-game-ii) |
 | [1406-stone-game-iii](https://github.com/paaditya247/DSA/tree/master/1406-stone-game-iii) |
 | [1510-stone-game-iv](https://github.com/paaditya247/DSA/tree/master/1510-stone-game-iv) |
+| [1563-stone-game-v](https://github.com/paaditya247/DSA/tree/master/1563-stone-game-v) |
 | [2029-stone-game-ix](https://github.com/paaditya247/DSA/tree/master/2029-stone-game-ix) |
 | [3014-minimum-number-of-pushes-to-type-word-i](https://github.com/paaditya247/DSA/tree/master/3014-minimum-number-of-pushes-to-type-word-i) |
 | [3345-smallest-divisible-digit-product-i](https://github.com/paaditya247/DSA/tree/master/3345-smallest-divisible-digit-product-i) |
@@ -232,6 +235,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1140-stone-game-ii](https://github.com/paaditya247/DSA/tree/master/1140-stone-game-ii) |
 | [1406-stone-game-iii](https://github.com/paaditya247/DSA/tree/master/1406-stone-game-iii) |
 | [1510-stone-game-iv](https://github.com/paaditya247/DSA/tree/master/1510-stone-game-iv) |
+| [1563-stone-game-v](https://github.com/paaditya247/DSA/tree/master/1563-stone-game-v) |
 | [2029-stone-game-ix](https://github.com/paaditya247/DSA/tree/master/2029-stone-game-ix) |
 ## Zero-Sum Game
 |  |
