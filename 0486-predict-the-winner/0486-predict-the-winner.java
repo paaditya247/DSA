@@ -1,28 +1,24 @@
 
 class Solution {
     public boolean predictTheWinner(int[] nums) {
-
         int n = nums.length;
 
         int[][] dp = new int[n][n];
 
-        // Base case: Only one element
+        // Base case
         for (int i = 0; i < n; i++) {
             dp[i][i] = nums[i];
         }
 
-        // Calculate for larger subarrays
+        // DP calculation
         for (int len = 2; len <= n; len++) {
-
             for (int i = 0; i <= n - len; i++) {
-
                 int j = i + len - 1;
 
-                int left = nums[i] - dp[i + 1][j];
+                int pickLeft = nums[i] - dp[i + 1][j];
+                int pickRight = nums[j] - dp[i][j - 1];
 
-                int right = nums[j] - dp[i][j - 1];
-
-                dp[i][j] = Math.max(left, right);
+                dp[i][j] = Math.max(pickLeft, pickRight);
             }
         }
 
