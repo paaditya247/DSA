@@ -1,74 +1,85 @@
 
-import java.util.*;
-
 class Solution {
     public int[] validSequence(String word1, String word2) {
         int n = word1.length();
         int m = word2.length();
 
-        // Store all positions of each character in word1.
-        List<Integer>[] positions = new ArrayList[26];
+        // exact[i]: earliest unmatched position in word2
+        // when matching word2 exactly in word1[i...].
+        int[] exact = new int[n + 1];
 
-        for (int i = 0; i < 26; i++) {
-            positions[i] = new ArrayList<>();
+        // one[i]: earliest unmatched position in word2
+        // when allowing at most one mismatch.
+        int[] one = new int[n + 1];
+
+        exact[n] = m;
+        one[n] = m;
+
+        // Build suffix information from right to left.
+        for (int i = n - 1; i >= 0; i--) {
+            char ch = word1.charAt(i);
+
+            // Match without using a mismatch.
+            exact[i] = exact[i + 1];
+
+            if (exact[i] > 0 &&
+                ch == word2.charAt(exact[i] - 1)) {
+                exact[i]--;
+            }
+
+            // Match using at most one mismatch.
+            one[i] = one[i + 1];
+
+            if (one[i + 1] > 0 &&
+                ch == word2.charAt(one[i + 1] - 1)) {
+
+                one[i] = one[i + 1] - 1;
+
+            } else if (exact[i + 1] > 0 &&
+                       ch != word2.charAt(exact[i + 1] - 1)) {
+
+                one[i] = Math.min(
+                    one[i],
+                    exact[i + 1] - 1
+                );
+            }
         }
 
-        for (int i = 0; i < n; i++) {
-            positions[word1.charAt(i) - 'a'].add(i);
-        }
-
-        // suf[i][0] = latest possible first index for an
-        // exact embedding of word2[i...].
-        //
-        // suf[i][1] = latest possible first index for an
-        // embedding with at most one mismatch.
-        int[][] suf = new int[m + 1][2];
-
-        // Empty suffix can start at the boundary n.
-        suf[m][0] = n;
-        suf[m][1] = n;
-
-        // Build suffix feasibility from right to left.
-        for (int i = m - 1; i >= 0; i--) {
-            int c = word2.charAt(i) - 'a';
-            List<Integer> list = positions[c];
-
-            // Option 1: Match current character exactly.
-            suf[i][0] = previousPosition(list, suf[i + 1][0]);
-
-            int exact = previousPosition(list, suf[i + 1][1]);
-
-            // Option 2: Use the one mismatch here,
-            // so the remaining suffix must match exactly.
-            int mismatch = suf[i + 1][0] - 1;
-
-            suf[i][1] = Math.max(exact, mismatch);
-        }
-
-        // Construct lexicographically smallest answer.
         int[] ans = new int[m];
+        int prev = -1;
+        boolean usedMismatch = false;
 
-        int start = 0;
-        int usedMismatch = 0;
-
-        for (int i = 0; i < m; i++) {
+        // Greedily choose the smallest possible index.
+        for (int j = 0; j < m; j++) {
             boolean found = false;
 
-            for (int j = start; j < n; j++) {
-                int mismatch =
-                    word1.charAt(j) == word2.charAt(i) ? 0 : 1;
+            for (int i = prev + 1; i < n; i++) {
+                char ch = word1.charAt(i);
+                char target = word2.charAt(j);
 
-                int remaining = 1 - usedMismatch - mismatch;
+                boolean canChoose;
 
-                if (remaining < 0) {
-                    continue;
+                if (ch == target) {
+                    // Matching character.
+                    if (usedMismatch) {
+                        canChoose = exact[i + 1] <= j + 1;
+                    } else {
+                        canChoose = one[i + 1] <= j + 1;
+                    }
+                } else {
+                    // Mismatch: we must still have our allowance.
+                    canChoose = !usedMismatch &&
+                                exact[i + 1] <= j + 1;
                 }
 
-                // Remaining suffix must fit strictly after j.
-                if (suf[i + 1][remaining] > j) {
-                    ans[i] = j;
-                    start = j + 1;
-                    usedMismatch += mismatch;
+                if (canChoose) {
+                    ans[j] = i;
+                    prev = i;
+
+                    if (ch != target) {
+                        usedMismatch = true;
+                    }
+
                     found = true;
                     break;
                 }
@@ -80,25 +91,5 @@ class Solution {
         }
 
         return ans;
-    }
-
-    // Returns the largest position strictly smaller than limit.
-    private int previousPosition(List<Integer> list, int limit) {
-        int left = 0;
-        int right = list.size() - 1;
-        int answer = -1;
-
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-
-            if (list.get(mid) < limit) {
-                answer = list.get(mid);
-                left = mid + 1;
-            } else {
-                right = mid - 1;
-            }
-        }
-
-        return answer;
     }
 }
