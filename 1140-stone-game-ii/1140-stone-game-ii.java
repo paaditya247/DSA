@@ -3,7 +3,7 @@ class Solution {
     public int stoneGameII(int[] piles) {
         int n = piles.length;
 
-        // Suffix sum
+        // Suffix sum: total stones from index i to end
         int[] suffix = new int[n + 1];
 
         for (int i = n - 1; i >= 0; i--) {
@@ -29,12 +29,14 @@ class Solution {
             return dp[i][M];
         }
 
-        int maxStones = 0;
+        int best = 0;
 
-        // Try taking X piles, where 1 <= X <= 2*M.
+        // Try taking X piles.
         for (int X = 1; X <= 2 * M; X++) {
 
-            int remaining = solve(
+            // Current player takes X piles.
+            // Opponent then plays optimally.
+            int opponent = solve(
                 i + X,
                 Math.max(M, X),
                 piles,
@@ -42,15 +44,13 @@ class Solution {
                 dp
             );
 
-            // Current player gets all remaining stones
-            // except what the opponent can collect.
-            int current = suffix[i] - remaining;
+            // Total remaining stones - opponent's stones
+            int current = suffix[i] - opponent;
 
-            maxStones = Math.max(maxStones, current);
+            best = Math.max(best, current);
         }
 
-        dp[i][M] = maxStones;
-
-        return maxStones;
+        dp[i][M] = best;
+        return best;
     }
 }
