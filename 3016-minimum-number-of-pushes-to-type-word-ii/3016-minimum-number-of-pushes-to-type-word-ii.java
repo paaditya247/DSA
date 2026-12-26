@@ -1,31 +1,29 @@
 
-import java.util.Arrays;
+import java.util.*;
 
 class Solution {
     public int minimumPushes(String word) {
-
         int[] freq = new int[26];
 
-        // Step 1: Count frequency
-        for (char ch : word.toCharArray()) {
-            freq[ch - 'a']++;
+        // Count frequency of each letter
+        for (char c : word.toCharArray()) {
+            freq[c - 'a']++;
         }
 
-        // Step 2: Sort frequencies
+        // Sort frequencies in descending order
         Arrays.sort(freq);
 
         int ans = 0;
 
-        // Step 3: Assign minimum push cost
-        for (int i = 25; i >= 0; i--) {
+        // Assign minimum pushes to highest frequencies
+        for (int i = 0; i < 26; i++) {
+            int f = freq[25 - i];
 
-            if (freq[i] == 0) {
+            if (f == 0) {
                 break;
             }
 
-            int pushes = ((25 - i) / 8) + 1;
-
-            ans += freq[i] * pushes;
+            ans += f * (i / 8 + 1);
         }
 
         return ans;
