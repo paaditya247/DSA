@@ -1,17 +1,32 @@
+
 import java.util.*;
 
 class Solution {
     public List<Integer> findMissingElements(int[] nums) {
-        Arrays.sort(nums);
+        int min = nums[0];
+        int max = nums[0];
+
+        // Find minimum and maximum
+        for (int num : nums) {
+            min = Math.min(min, num);
+            max = Math.max(max, num);
+        }
 
         List<Integer> ans = new ArrayList<>();
 
-        for (int i = 1; i < nums.length; i++) {
-            int prev = nums[i - 1];
-            int curr = nums[i];
+        // Check every number in the range
+        for (int i = min; i <= max; i++) {
+            boolean found = false;
 
-            for (int num = prev + 1; num < curr; num++) {
-                ans.add(num);
+            for (int num : nums) {
+                if (num == i) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                ans.add(i);
             }
         }
 
