@@ -2,23 +2,20 @@
 class Solution {
     public boolean predictTheWinner(int[] nums) {
         int n = nums.length;
-
         int[][] dp = new int[n][n];
 
-        // Base case
         for (int i = 0; i < n; i++) {
             dp[i][i] = nums[i];
         }
 
-        // DP calculation
         for (int len = 2; len <= n; len++) {
             for (int i = 0; i <= n - len; i++) {
                 int j = i + len - 1;
 
-                int pickLeft = nums[i] - dp[i + 1][j];
-                int pickRight = nums[j] - dp[i][j - 1];
+                int takeLeft = nums[i] - dp[i + 1][j];
+                int takeRight = nums[j] - dp[i][j - 1];
 
-                dp[i][j] = Math.max(pickLeft, pickRight);
+                dp[i][j] = Math.max(takeLeft, takeRight);
             }
         }
 
