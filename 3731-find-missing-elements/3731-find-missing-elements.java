@@ -1,21 +1,11 @@
 
-import java.util.*;
-
 class Solution {
     public List<Integer> findMissingElements(int[] nums) {
-        int min = nums[0];
-        int max = nums[0];
-
-        // Find minimum and maximum
-        for (int num : nums) {
-            min = Math.min(min, num);
-            max = Math.max(max, num);
-        }
+        Arrays.sort(nums);
 
         List<Integer> ans = new ArrayList<>();
 
-        // Check every number in the range
-        for (int i = min; i <= max; i++) {
+        for (int i = nums[0]; i <= nums[nums.length - 1]; i++) {
             boolean found = false;
 
             for (int num : nums) {
