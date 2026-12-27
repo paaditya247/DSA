@@ -1,25 +1,22 @@
-import java.util.*;
 
 class Solution {
     public List<Integer> remainingMethods(int n, int k, int[][] invocations) {
-
         List<List<Integer>> graph = new ArrayList<>();
 
         for (int i = 0; i < n; i++) {
             graph.add(new ArrayList<>());
         }
 
-        // Build directed graph
         for (int[] edge : invocations) {
             graph.get(edge[0]).add(edge[1]);
         }
 
-        // Step 1: Find suspicious methods using BFS
         boolean[] suspicious = new boolean[n];
-        Queue<Integer> queue = new LinkedList<>();
 
-        suspicious[k] = true;
+        // Find all suspicious methods using DFS
+        Queue<Integer> queue = new LinkedList<>();
         queue.offer(k);
+        suspicious[k] = true;
 
         while (!queue.isEmpty()) {
             int curr = queue.poll();
@@ -32,13 +29,12 @@ class Solution {
             }
         }
 
-        // Step 2: Check external invocations
+        // Check whether any outside method invokes a suspicious method
         for (int[] edge : invocations) {
-            int from = edge[0];
-            int to = edge[1];
+            int a = edge[0];
+            int b = edge[1];
 
-            if (!suspicious[from] && suspicious[to]) {
-                // Cannot remove suspicious methods
+            if (!suspicious[a] && suspicious[b]) {
                 List<Integer> ans = new ArrayList<>();
 
                 for (int i = 0; i < n; i++) {
@@ -49,7 +45,7 @@ class Solution {
             }
         }
 
-        // Step 3: Return non-suspicious methods
+        // Return all non-suspicious methods
         List<Integer> ans = new ArrayList<>();
 
         for (int i = 0; i < n; i++) {
