@@ -170,6 +170,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3517-smallest-palindromic-rearrangement-i](https://github.com/paaditya247/DSA/tree/master/3517-smallest-palindromic-rearrangement-i) |
 | [3518-smallest-palindromic-rearrangement-ii](https://github.com/paaditya247/DSA/tree/master/3518-smallest-palindromic-rearrangement-ii) |
 | [3545-minimum-deletions-for-at-most-k-distinct-characters](https://github.com/paaditya247/DSA/tree/master/3545-minimum-deletions-for-at-most-k-distinct-characters) |
+| [3894-traffic-signal-color](https://github.com/paaditya247/DSA/tree/master/3894-traffic-signal-color) |
 ## Math
 |  |
 | ------- |
@@ -189,6 +190,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3518-smallest-palindromic-rearrangement-ii](https://github.com/paaditya247/DSA/tree/master/3518-smallest-palindromic-rearrangement-ii) |
 | [3536-maximum-product-of-two-digits](https://github.com/paaditya247/DSA/tree/master/3536-maximum-product-of-two-digits) |
 | [3622-check-divisibility-by-digit-sum-and-product](https://github.com/paaditya247/DSA/tree/master/3622-check-divisibility-by-digit-sum-and-product) |
+| [3894-traffic-signal-color](https://github.com/paaditya247/DSA/tree/master/3894-traffic-signal-color) |
 ## Sorting
 |  |
 | ------- |
@@ -291,6 +293,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/paaditya247/DSA/tree/master/3069-distribute-elements-into-two-arrays-i) |
 | [3842-toggle-light-bulbs](https://github.com/paaditya247/DSA/tree/master/3842-toggle-light-bulbs) |
+| [3894-traffic-signal-color](https://github.com/paaditya247/DSA/tree/master/3894-traffic-signal-color) |
 ## Number Theory
 |  |
 | ------- |
