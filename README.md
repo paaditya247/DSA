@@ -26,6 +26,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [3718-smallest-missing-multiple-of-k](https://github.com/paaditya247/DSA/tree/master/3718-smallest-missing-multiple-of-k) |
 | [3731-find-missing-elements](https://github.com/paaditya247/DSA/tree/master/3731-find-missing-elements) |
 | [3842-toggle-light-bulbs](https://github.com/paaditya247/DSA/tree/master/3842-toggle-light-bulbs) |
+| [3964-minimum-lights-to-illuminate-a-road](https://github.com/paaditya247/DSA/tree/master/3964-minimum-lights-to-illuminate-a-road) |
 ## Hash Table
 |  |
 | ------- |
@@ -279,6 +280,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [1140-stone-game-ii](https://github.com/paaditya247/DSA/tree/master/1140-stone-game-ii) |
 | [1872-stone-game-viii](https://github.com/paaditya247/DSA/tree/master/1872-stone-game-viii) |
+| [3964-minimum-lights-to-illuminate-a-road](https://github.com/paaditya247/DSA/tree/master/3964-minimum-lights-to-illuminate-a-road) |
 ## Nim Game
 |  |
 | ------- |
