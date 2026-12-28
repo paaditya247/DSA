@@ -12,10 +12,10 @@ class Solution {
             for (int i = 0; i <= n - len; i++) {
                 int j = i + len - 1;
 
-                int takeLeft = nums[i] - dp[i + 1][j];
-                int takeRight = nums[j] - dp[i][j - 1];
+                int left = nums[i] - dp[i + 1][j];
+                int right = nums[j] - dp[i][j - 1];
 
-                dp[i][j] = Math.max(takeLeft, takeRight);
+                dp[i][j] = Math.max(left, right);
             }
         }
 
